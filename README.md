@@ -19,7 +19,7 @@ Aus Versehen bestätigt? In der App auf **Rückgängig** tippen, dann läuft die
 **Später** beendet nur das aktuelle Klingeln. Wegwischen zählt nicht als Bestätigung:
 Die Benachrichtigung kommt lautlos zurück, bis bestätigt wird.
 
-In der App einstellbar: Uhrzeit der ersten Erinnerung, Beginn der Anrufe und Abstand der
+In der App unter **Einstellungen** änderbar: Uhrzeit der ersten Erinnerung, Beginn der Anrufe und Abstand der
 Zwischenerinnerungen (auch „aus“). Die 15 Minuten zwischen den Anrufen sind fest. Die Tabelle zeigt
 die Standardwerte.
 
@@ -53,7 +53,7 @@ Den Inhalt im Repository unter *Settings → Secrets and variables → Actions* 
 ## Nach der Installation
 
 - App einmal öffnen und Benachrichtigungen erlauben. Fehlt eine Berechtigung, zeigt die App einen ⚠-Knopf.
-- **Testanruf** drücken und das Handy sperren, um Ton und Lautstärke zu prüfen.
+- Unter **Einstellungen** auf **Testanruf** drücken und das Handy sperren, um Ton und Lautstärke zu prüfen.
 - Bei Samsung, Xiaomi, Huawei u. a.: Akku-Optimierung für die App ausschalten („Nicht eingeschränkt“).
 - „Beenden erzwingen“ in den Einstellungen löscht alle Alarme, bis die App wieder geöffnet wird.
 - „Nicht stören“ muss Wecker zulassen (Standard). Bei „Totale Stille“ bleibt der Ton aus.

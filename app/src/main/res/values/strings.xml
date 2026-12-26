@@ -17,6 +17,7 @@
     <string name="channel_reminder">Erinnerungen</string>
     <string name="channel_call">Anruf</string>
     <string name="settings">Einstellungen</string>
+    <string name="close">Schließen</string>
     <string name="setting_remind_at">Erste Erinnerung: %1$s Uhr</string>
     <string name="setting_remind_every">Dazwischen erinnern: %1$s</string>
     <string name="setting_call_at">Anruf ab: %1$s Uhr</string>

@@ -19,6 +19,8 @@ import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 
 class MainActivity : Activity() {
+    private var settings: AlertDialog? = null
+    private var settingsView: View? = null
     private val handler = Handler(Looper.getMainLooper())
     private val refresh = object : Runnable {
         override fun run() {
@@ -41,11 +43,8 @@ class MainActivity : Activity() {
             Reminder.undo(this)
             render()
         }
-        findViewById<View>(R.id.test).setOnClickListener { RingService.start(this, test = true) }
         findViewById<View>(R.id.fix).setOnClickListener { openMissingPermission() }
-        findViewById<View>(R.id.remind_at).setOnClickListener { pickReminderTime() }
-        findViewById<View>(R.id.call_at).setOnClickListener { pickCallTime() }
-        findViewById<View>(R.id.remind_every).setOnClickListener { pickInterval() }
+        findViewById<View>(R.id.settings).setOnClickListener { openSettings() }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && savedInstanceState == null) {
             requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 0)
@@ -64,6 +63,11 @@ class MainActivity : Activity() {
         super.onPause()
     }
 
+    override fun onDestroy() {
+        settings?.dismiss()
+        super.onDestroy()
+    }
+
     private fun render() {
         val done = Reminder.stage(this) == NightPlan.Stage.DONE
         val time = Reminder.next(this).format(CLOCK)
@@ -75,14 +79,6 @@ class MainActivity : Activity() {
                 if (Reminder.nextIsCall(this)) R.string.next_call else R.string.next_reminder,
                 time,
             )
-
-        val plan = Reminder.plan(this)
-        findViewById<Button>(R.id.remind_at).text =
-            getString(R.string.setting_remind_at, plan.remindAt.format(CLOCK))
-        findViewById<Button>(R.id.call_at).text =
-            getString(R.string.setting_call_at, plan.callAt.format(CLOCK))
-        findViewById<Button>(R.id.remind_every).text =
-            getString(R.string.setting_remind_every, intervalLabel(plan.remindEveryMinutes))
 
         // INVISIBLE statt GONE: Nichts verrutscht, ein Doppeltipp trifft keinen anderen Knopf.
         findViewById<View>(R.id.confirm).visibility = if (done) View.INVISIBLE else View.VISIBLE
@@ -99,6 +95,34 @@ class MainActivity : Activity() {
             visibility = if (problem == null) View.GONE else View.VISIBLE
             if (problem != null) setText(problem)
         }
+    }
+
+    private fun openSettings() {
+        if (settings?.isShowing == true) return
+        val view = layoutInflater.inflate(R.layout.dialog_settings, null)
+        view.findViewById<View>(R.id.remind_at).setOnClickListener { pickReminderTime() }
+        view.findViewById<View>(R.id.remind_every).setOnClickListener { pickInterval() }
+        view.findViewById<View>(R.id.call_at).setOnClickListener { pickCallTime() }
+        view.findViewById<View>(R.id.test).setOnClickListener {
+            RingService.start(this, test = true)
+        }
+        showPlan(view)
+        settings = AlertDialog.Builder(this)
+            .setTitle(R.string.settings)
+            .setView(view)
+            .setPositiveButton(R.string.close, null)
+            .show()
+        settingsView = view
+    }
+
+    private fun showPlan(view: View) {
+        val plan = Reminder.plan(this)
+        view.findViewById<Button>(R.id.remind_at).text =
+            getString(R.string.setting_remind_at, plan.remindAt.format(CLOCK))
+        view.findViewById<Button>(R.id.remind_every).text =
+            getString(R.string.setting_remind_every, intervalLabel(plan.remindEveryMinutes))
+        view.findViewById<Button>(R.id.call_at).text =
+            getString(R.string.setting_call_at, plan.callAt.format(CLOCK))
     }
 
     private fun pickReminderTime() {
@@ -148,6 +172,7 @@ class MainActivity : Activity() {
 
     private fun save(plan: NightPlan) {
         Reminder.savePlan(this, plan)
+        settingsView?.let(::showPlan)
         render()
     }
 
