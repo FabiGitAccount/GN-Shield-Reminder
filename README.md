@@ -87,7 +87,7 @@ Den Inhalt im Repository unter *Settings → Secrets and variables → Actions* 
   keine Netzwerkverbindung öffnen. Jeder Build bricht ab, falls sie doch auftaucht. Alle Berechtigungen stehen
   im [Manifest](app/src/main/AndroidManifest.xml).
 - **Kein fremder Code:** Die App bindet außer der Kotlin-Standardbibliothek keine Bibliotheken ein.
-- **Aus diesem Quellcode gebaut:** GitHub baut die APK und signiert einen Herkunftsnachweis. Prüfen mit der
+- **Aus diesem Quellcode gebaut:** GitHub baut die APK und signiert bei jedem Release einen Herkunftsnachweis. Prüfen mit der
   [GitHub CLI](https://cli.github.com):
 
   ```

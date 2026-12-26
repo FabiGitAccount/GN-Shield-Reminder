@@ -5,20 +5,22 @@ on:
     branches: [main, master]
     tags: ["v*"]
   pull_request:
-  workflow_dispatch:
+  workflow_dispatch: # baut und prüft den Release-Ablauf, veröffentlicht aber nichts
 
+# Standard: nur lesen. Schreibrechte bekommt allein der Job "release".
 permissions:
-  contents: write
-  id-token: write
-  attestations: write
+  contents: read
 
+# Fremde Actions sind auf einen festen Commit fixiert, damit niemand sie unbemerkt austauschen kann.
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
         with:
           distribution: temurin
           java-version: 17
@@ -42,6 +44,7 @@ jobs:
           ./gradlew testDebugUnitTest assembleDebug
           cp app/build/outputs/apk/debug/app-debug.apk GN-Shield-Reminder.apk
           sha256sum GN-Shield-Reminder.apk | tee GN-Shield-Reminder.apk.sha256
+          cp .github/release-notes.md release-notes.md
 
       - name: Check that the app has no internet access
         run: |
@@ -53,19 +56,40 @@ jobs:
             exit 1
           fi
 
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: GN-Shield-Reminder
+          path: |
+            GN-Shield-Reminder.apk
+            GN-Shield-Reminder.apk.sha256
+            release-notes.md
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Download the built APK
+        run: |
+          gh run download "$GITHUB_RUN_ID" --name GN-Shield-Reminder
+          sha256sum -c GN-Shield-Reminder.apk.sha256
+          test -s release-notes.md
+
       # Signierter Nachweis, dass genau diese APK aus diesem Repository gebaut wurde.
-      - uses: actions/attest-build-provenance@v3
-        if: github.event_name != 'pull_request'
+      - uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a # v3
         with:
           subject-path: GN-Shield-Reminder.apk
 
-      - uses: actions/upload-artifact@v4
-        with:
-          name: GN-Shield-Reminder
-          path: GN-Shield-Reminder.apk
-
       - name: Publish release
         if: startsWith(github.ref, 'refs/tags/v')
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" GN-Shield-Reminder.apk GN-Shield-Reminder.apk.sha256 --notes-file .github/release-notes.md
+        run: >
+          gh release create "$GITHUB_REF_NAME" GN-Shield-Reminder.apk GN-Shield-Reminder.apk.sha256
+          --verify-tag --notes-file release-notes.md
