@@ -2,6 +2,11 @@
 
 Android-App (Kotlin, ab Android 10), die jeden Abend daran erinnert, den Schild zu aktivieren.
 
+**Download:** [Neueste Version (APK)](https://github.com/FabiGitAccount/GN-Shield-Reminder/releases/latest)
+
+> Kostenloses Hobbyprojekt, Nutzung auf eigene Gefahr. Erinnerungen können ausfallen, zum Beispiel bei
+> leerem Akku. Verlass dich nicht allein auf die App. Es gilt die [Lizenz](LICENSE).
+
 | Zeit | Was passiert |
 | --- | --- |
 | 22:00 | Benachrichtigung „Schild aktivieren!“ mit Knopf **Schild ist aktiv** |
@@ -52,3 +57,23 @@ Den Inhalt im Repository unter *Settings → Secrets and variables → Actions* 
 - Bei Samsung, Xiaomi, Huawei u. a.: Akku-Optimierung für die App ausschalten („Nicht eingeschränkt“).
 - „Beenden erzwingen“ in den Einstellungen löscht alle Alarme, bis die App wieder geöffnet wird.
 - „Nicht stören“ muss Wecker zulassen (Standard). Bei „Totale Stille“ bleibt der Ton aus.
+
+## Selbst prüfen, dass nichts Schädliches drin ist
+
+- **Kein Internetzugriff:** Die App fordert die Berechtigung `INTERNET` nicht an und kann daher selbst
+  keine Netzwerkverbindung öffnen. Jeder Build bricht ab, falls sie doch auftaucht. Alle Berechtigungen stehen
+  im [Manifest](app/src/main/AndroidManifest.xml).
+- **Kein fremder Code:** Die App bindet außer der Kotlin-Standardbibliothek keine Bibliotheken ein.
+- **Aus diesem Quellcode gebaut:** GitHub baut die APK und signiert einen Herkunftsnachweis. Prüfen mit der
+  [GitHub CLI](https://cli.github.com):
+
+  ```
+  gh attestation verify GN-Shield-Reminder.apk --repo FabiGitAccount/GN-Shield-Reminder
+  ```
+
+- **Prüfsumme:** Die SHA-256-Summe liegt bei jedem Release als eigene Datei.
+
+## Lizenz
+
+Kein Open Source: Ansehen, prüfen, unverändert kompilieren und privat nutzen ist erlaubt. Ändern und
+Weitergeben nur mit Zustimmung. Einzelheiten in der [Lizenz](LICENSE).

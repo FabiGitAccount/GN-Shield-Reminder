@@ -9,6 +9,8 @@ on:
 
 permissions:
   contents: write
+  id-token: write
+  attestations: write
 
 jobs:
   build:
@@ -39,6 +41,23 @@ jobs:
           chmod +x gradlew
           ./gradlew testDebugUnitTest assembleDebug
           cp app/build/outputs/apk/debug/app-debug.apk GN-Shield-Reminder.apk
+          sha256sum GN-Shield-Reminder.apk | tee GN-Shield-Reminder.apk.sha256
+
+      - name: Check that the app has no internet access
+        run: |
+          aapt2=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
+          "$aapt2" dump permissions GN-Shield-Reminder.apk | tee permissions.txt
+          grep -q "android.permission" permissions.txt
+          if grep -q "android.permission.INTERNET" permissions.txt; then
+            echo "::error::The app requests internet access"
+            exit 1
+          fi
+
+      # Signierter Nachweis, dass genau diese APK aus diesem Repository gebaut wurde.
+      - uses: actions/attest-build-provenance@v3
+        if: github.event_name != 'pull_request'
+        with:
+          subject-path: GN-Shield-Reminder.apk
 
       - uses: actions/upload-artifact@v4
         with:
@@ -49,4 +68,4 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" GN-Shield-Reminder.apk --generate-notes
+        run: gh release create "$GITHUB_REF_NAME" GN-Shield-Reminder.apk GN-Shield-Reminder.apk.sha256 --generate-notes
