@@ -4,12 +4,14 @@ import android.Manifest
 import android.app.Activity
 import android.app.AlertDialog
 import android.app.TimePickerDialog
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.PowerManager
 import android.provider.Settings
 import android.view.View
 import android.widget.Button
@@ -43,12 +45,13 @@ class MainActivity : Activity() {
             Reminder.undo(this)
             render()
         }
-        findViewById<View>(R.id.fix).setOnClickListener { openMissingPermission() }
+        findViewById<View>(R.id.fix).setOnClickListener { fixProblem() }
         findViewById<View>(R.id.settings).setOnClickListener { openSettings() }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && savedInstanceState == null) {
             requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 0)
         }
+        if (!getPreferences(MODE_PRIVATE).getBoolean(KEY_HINT_SEEN, false)) showReliability()
     }
 
     override fun onResume() {
@@ -85,15 +88,10 @@ class MainActivity : Activity() {
         findViewById<View>(R.id.undo).visibility =
             if (Reminder.canUndo(this)) View.VISIBLE else View.INVISIBLE
 
-        val problem = when {
-            !Notifications.enabled(this) -> R.string.fix_notifications
-            !Reminder.canScheduleExact(this) -> R.string.fix_alarms
-            !Notifications.canShowFullScreen(this) -> R.string.fix_full_screen
-            else -> null
-        }
+        val problem = findProblem()
         findViewById<Button>(R.id.fix).apply {
             visibility = if (problem == null) View.GONE else View.VISIBLE
-            if (problem != null) setText(problem)
+            if (problem != null) setText(problem.label)
         }
     }
 
@@ -103,6 +101,7 @@ class MainActivity : Activity() {
         view.findViewById<View>(R.id.remind_at).setOnClickListener { pickReminderTime() }
         view.findViewById<View>(R.id.remind_every).setOnClickListener { pickInterval() }
         view.findViewById<View>(R.id.call_at).setOnClickListener { pickCallTime() }
+        view.findViewById<View>(R.id.reliability).setOnClickListener { showReliability() }
         view.findViewById<View>(R.id.test).setOnClickListener {
             RingService.start(this, test = true)
         }
@@ -182,22 +181,77 @@ class MainActivity : Activity() {
 
     private fun toast(text: String) = Toast.makeText(this, text, Toast.LENGTH_LONG).show()
 
-    private fun openMissingPermission() {
+    private class Problem(val label: Int, val settings: Intent)
+
+    /** Das wichtigste Hindernis zuerst, null wenn alles passt. */
+    private fun findProblem(): Problem? {
         val app = Uri.parse("package:$packageName")
-        val intent = when {
-            !Notifications.enabled(this) ->
+        if (!Notifications.enabled(this)) {
+            return Problem(
+                R.string.fix_notifications,
                 Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
-                    .putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !Reminder.canScheduleExact(this) ->
-                Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, app)
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE ->
-                Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, app)
-            else -> return
+                    .putExtra(Settings.EXTRA_APP_PACKAGE, packageName),
+            )
         }
-        startActivity(intent)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !Reminder.canScheduleExact(this)) {
+            return Problem(
+                R.string.fix_alarms,
+                Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, app),
+            )
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE &&
+            !Notifications.canShowFullScreen(this)
+        ) {
+            return Problem(
+                R.string.fix_full_screen,
+                Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, app),
+            )
+        }
+        if (!getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(packageName)) {
+            return Problem(
+                R.string.fix_battery,
+                Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, app),
+            )
+        }
+        // Lange ungenutzte Apps beendet Android ganz und löscht dabei ihre Alarme.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R &&
+            !packageManager.isAutoRevokeWhitelisted
+        ) {
+            return Problem(
+                R.string.fix_hibernation,
+                Intent(Intent.ACTION_AUTO_REVOKE_PERMISSIONS, app),
+            )
+        }
+        return null
+    }
+
+    private fun fixProblem() {
+        val problem = findProblem() ?: return
+        try {
+            startActivity(problem.settings)
+        } catch (_: ActivityNotFoundException) {
+            // Manche Hersteller entfernen einzelne Seiten, die App-Info gibt es immer.
+            startActivity(
+                Intent(
+                    Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                    Uri.parse("package:$packageName"),
+                ),
+            )
+        }
+    }
+
+    private fun showReliability() {
+        AlertDialog.Builder(this)
+            .setTitle(R.string.reliability_title)
+            .setMessage(R.string.reliability_text)
+            .setPositiveButton(R.string.understood) { _, _ ->
+                getPreferences(MODE_PRIVATE).edit().putBoolean(KEY_HINT_SEEN, true).apply()
+            }
+            .show()
     }
 
     private companion object {
+        const val KEY_HINT_SEEN = "reliability_hint_seen"
         val CLOCK: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm")
         val INTERVALS = listOf(0, 5, 10, 15, 20, 30, 45, 60)
     }

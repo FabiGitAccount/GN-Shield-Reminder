@@ -12,6 +12,8 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Nur für die Systemabfrage, ob der Akku-Sparmodus diese App in Ruhe lassen soll. -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
     <!-- directBootAware: Alarme funktionieren auch nach einem Neustart, bevor das Handy entsperrt wurde. -->
     <application

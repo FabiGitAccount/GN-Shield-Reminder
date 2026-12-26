@@ -2,10 +2,40 @@
 
 Android-App (Kotlin, ab Android 10), die jeden Abend daran erinnert, den Schild zu aktivieren.
 
-**Download:** [Neueste Version (APK)](https://github.com/FabiGitAccount/GN-Shield-Reminder/releases/latest)
+## 📲 So installierst du die App
+
+Du brauchst nur ein Android-Handy (ab Android 10), kein GitHub-Konto und keinen Computer.
+
+1. Diese Seite **auf dem Handy** öffnen, am besten in Chrome.
+2. Hier tippen: **[⬇️ App herunterladen](https://github.com/FabiGitAccount/GN-Shield-Reminder/releases/latest/download/GN-Shield-Reminder.apk)**.
+   Warnt der Browser vor der Datei, auf **Trotzdem herunterladen** tippen.
+3. Die heruntergeladene Datei öffnen (über die Benachrichtigung oder in der App „Dateien“ unter *Downloads*).
+4. Fragt Android nach **unbekannten Apps**: auf **Einstellungen** tippen, den Schalter einschalten, zurückgehen.
+5. Auf **Installieren** tippen. Meldet sich Play Protect: **Weitere Details → Trotzdem installieren**.
+6. Die App **öffnen**, Benachrichtigungen erlauben und jeden Knopf mit ⚠ antippen. Fertig!
+
+Die Warnungen erscheinen bei jeder App, die nicht aus dem Play Store kommt.
+
+**Samsung blockiert die Installation?** Dann ist die automatische Sperre („Auto Blocker“) aktiv. Sie steht unter
+*Einstellungen → Sicherheit und Datenschutz*. Für die Installation kurz ausschalten, danach wieder einschalten.
+
+**Update:** Einfach die neue Version genauso herunterladen und darüber installieren. Alle Einstellungen bleiben.
 
 > Kostenloses Hobbyprojekt, Nutzung auf eigene Gefahr. Erinnerungen können ausfallen, zum Beispiel bei
 > leerem Akku. Verlass dich nicht allein auf die App. Es gilt die [Lizenz](LICENSE).
+
+## ⚠️ WICHTIG nach der Installation: sonst klingelt es vielleicht nicht
+
+1. **App einmal öffnen** und Benachrichtigungen erlauben. Vorher ist kein Alarm gesetzt.
+2. **Jeden Knopf mit ⚠ antippen**, bis keiner mehr da ist. Die App prüft Benachrichtigungen, genaue Alarme,
+   Vollbild-Anrufe, Akku-Optimierung und das Pausieren bei Nichtnutzung.
+3. **Samsung, Xiaomi, Huawei, Oppo, OnePlus u. a.** beenden Apps oft eigenmächtig: Die App in den
+   Akku-Einstellungen von Standby, Tiefschlaf und Energiesparen ausnehmen und, falls vorhanden, den Autostart
+   erlauben. Anleitungen je Hersteller: [dontkillmyapp.com](https://dontkillmyapp.com)
+4. **Nie „Beenden erzwingen“ antippen.** Das löscht alle Alarme, bis die App wieder geöffnet wird. Normales
+   Wegwischen der App ist in Ordnung.
+5. **„Nicht stören“ muss Wecker zulassen** (Standard). Bei „Totale Stille“ bleibt der Ton aus.
+6. **Testanruf machen:** unter **Einstellungen** auf **Testanruf** tippen und das Handy sperren.
 
 | Zeit | Was passiert |
 | --- | --- |
@@ -50,13 +80,6 @@ dann vor jedem Update eine Deinstallation. So nutzt GitHub deinen lokalen Schlü
 Den Inhalt im Repository unter *Settings → Secrets and variables → Actions* als
 `DEBUG_KEYSTORE_BASE64` speichern.
 
-## Nach der Installation
-
-- App einmal öffnen und Benachrichtigungen erlauben. Fehlt eine Berechtigung, zeigt die App einen ⚠-Knopf.
-- Unter **Einstellungen** auf **Testanruf** drücken und das Handy sperren, um Ton und Lautstärke zu prüfen.
-- Bei Samsung, Xiaomi, Huawei u. a.: Akku-Optimierung für die App ausschalten („Nicht eingeschränkt“).
-- „Beenden erzwingen“ in den Einstellungen löscht alle Alarme, bis die App wieder geöffnet wird.
-- „Nicht stören“ muss Wecker zulassen (Standard). Bei „Totale Stille“ bleibt der Ton aus.
 
 ## Selbst prüfen, dass nichts Schädliches drin ist
 

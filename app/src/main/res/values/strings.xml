@@ -14,6 +14,11 @@
     <string name="fix_notifications">⚠ Benachrichtigungen erlauben</string>
     <string name="fix_alarms">⚠ Genaue Alarme erlauben</string>
     <string name="fix_full_screen">⚠ Vollbild-Anrufe erlauben</string>
+    <string name="fix_battery">⚠ Akku: Hintergrundnutzung erlauben</string>
+    <string name="fix_hibernation">⚠ Pausieren bei Nichtnutzung ausschalten</string>
+    <string name="reliability_title">Damit es sicher klingelt</string>
+    <string name="reliability_text">1. Tippe im Hauptbildschirm auf jeden Knopf mit ⚠, bis keiner mehr da ist.\n\n2. Samsung, Xiaomi, Huawei, Oppo, OnePlus und andere: Nimm die App in den Akku-Einstellungen von Standby, Tiefschlaf und Energiesparen aus und erlaube, falls vorhanden, den Autostart. Anleitungen je Hersteller: dontkillmyapp.com\n\n3. Tippe nie auf „Beenden erzwingen“. Danach klingelt nichts mehr, bis du die App wieder öffnest. Normales Wegwischen ist in Ordnung.\n\n4. „Nicht stören“ muss Wecker zulassen. Bei „Totale Stille“ bleibt der Ton aus.\n\n5. Mach in den Einstellungen einen Testanruf bei gesperrtem Handy.\n\nVerlass dich trotzdem nicht allein auf die App.</string>
+    <string name="understood">Verstanden</string>
     <string name="channel_reminder">Erinnerungen</string>
     <string name="channel_call">Anruf</string>
     <string name="settings">Einstellungen</string>

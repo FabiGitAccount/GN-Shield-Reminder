@@ -32,10 +32,16 @@
             android:text="@string/settings_note" />
 
         <Button
-            android:id="@+id/test"
+            android:id="@+id/reliability"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
+            android:text="@string/reliability_title" />
+
+        <Button
+            android:id="@+id/test"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             android:text="@string/test_call" />
     </LinearLayout>
 </ScrollView>
