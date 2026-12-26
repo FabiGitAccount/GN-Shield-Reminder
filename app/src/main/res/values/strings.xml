@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GN Shield Reminder</string>
+    <string name="activate_shield">Schild aktivieren!</string>
+    <string name="confirm">Schild ist aktiv</string>
+    <string name="undo">Rückgängig: Schild ist nicht aktiv</string>
+    <string name="later">Später</string>
+    <string name="reminder_text">Bitte bestätigen, sobald der Schild aktiv ist.</string>
+    <string name="call_text">Noch nicht bestätigt. Klingelt alle 15 Minuten.</string>
+    <string name="status_done">Alles erledigt</string>
+    <string name="next_reminder">Nächste Erinnerung um %1$s Uhr</string>
+    <string name="next_call">Nächster Anruf um %1$s Uhr</string>
+    <string name="test_call">Testanruf</string>
+    <string name="fix_notifications">⚠ Benachrichtigungen erlauben</string>
+    <string name="fix_alarms">⚠ Genaue Alarme erlauben</string>
+    <string name="fix_full_screen">⚠ Vollbild-Anrufe erlauben</string>
+    <string name="channel_reminder">Erinnerungen</string>
+    <string name="channel_call">Anruf</string>
+    <string name="settings">Einstellungen</string>
+    <string name="setting_remind_at">Erste Erinnerung: %1$s Uhr</string>
+    <string name="setting_remind_every">Dazwischen erinnern: %1$s</string>
+    <string name="setting_call_at">Anruf ab: %1$s Uhr</string>
+    <string name="settings_note">Der Anruf wiederholt sich alle 15 Minuten, bis du bestätigst.</string>
+    <string name="interval_title">Bis zum Anruf erinnern</string>
+    <string name="interval_minutes">alle %1$d Minuten</string>
+    <string name="interval_off">aus</string>
+    <string name="call_moved">Der Anruf wurde auf %1$s Uhr mitverschoben.</string>
+    <string name="call_invalid">Nicht gespeichert: Der Anruf muss nach der ersten Erinnerung kommen, höchstens 12 Stunden später.</string>
+</resources>
